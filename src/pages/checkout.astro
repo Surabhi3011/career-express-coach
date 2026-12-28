@@ -1,0 +1,17 @@
+---
+import Checkout from '../islands/Checkout';
+import Base from '../layouts/Base.astro';
+import { checkout } from '../data/pages';
+---
+
+<Base title={checkout.title}>
+  <div class="wrap page">
+    <h1>{checkout.title}</h1>
+    <Checkout client:only="react" />
+  </div>
+</Base>
+
+<style>
+  .page { display: grid; align-content: start; gap: 3rem; min-height: 90svh; padding-block: 2rem 6rem; }
+  h1 { font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.6rem); }
+</style>

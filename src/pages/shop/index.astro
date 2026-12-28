@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sheet from '../../sections/Sheet.astro';
+import { offers, singles } from '../../data/offers';
+import { shop } from '../../data/pages';
+import { previews } from '../../data/sheets';
+import { formatMoney } from '../../lib/money';
+import { offerLink } from '../../lib/offerLink';
+
+const all = offers.bundle;
+---
+
+<Base title={shop.title}>
+  <div class="wrap page" data-line="S">
+    <header><span class="letter">S</span><p>{shop.line}</p></header>
+    <h1>{shop.title}</h1>
+    <p class="intro">{shop.intro}</p>
+    <ul>
+      {singles.map((id) => (
+        <li>
+          <div class="crop" aria-hidden="true">{(previews[id] ?? []).slice(0, 1).map((sheet) => <Sheet id={sheet} />)}</div>
+          <h2><a href={offerLink(id)}>{offers[id].name}</a></h2>
+          <p>{offers[id].summary}</p>
+          <p class="price">{formatMoney(offers[id].priceCents)}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="bundle">
+      <h2><a href={offerLink('bundle')}>{all.name}</a></h2>
+      <p>{all.summary}</p>
+      <p class="price">{formatMoney(all.priceCents)}</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 2rem 6rem; }
+  header { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; }
+  h1 { margin-top: 1rem; font-size: clamp(3rem, 2rem + 5vw, 6rem); }
+  .intro { max-width: 32rem; margin: 1rem 0 3rem; font-size: 1.1875rem; }
+  ul { display: grid; gap: 3rem; }
+  li { display: grid; gap: 0.6rem; align-content: start; }
+  .crop { height: 15rem; padding: 1.5rem 1.5rem 0; background: var(--blue); overflow: hidden; }
+  h2 { font-size: 1.6rem; line-height: 1.1; }
+  h2 a { text-decoration-thickness: 2px; }
+  .price { font: 700 1.25rem/1.2 var(--mono); }
+  .bundle { display: grid; gap: 0.75rem; margin-top: 4rem; padding: 2rem 1.5rem; border-top: 12px solid var(--blue); background: var(--panel); }
+  @media (min-width: 64rem) {
+    ul { grid-template-columns: 6fr 5fr 5fr; gap: 2.5rem; }
+    .crop { height: 24rem; }
+    .bundle { grid-template-columns: 6fr 8fr auto; align-items: baseline; padding: 2.5rem; gap: 2.5rem; }
+    .bundle h2 { font-size: 2.5rem; }
+  }
+</style>

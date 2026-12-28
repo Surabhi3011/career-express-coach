@@ -20,7 +20,7 @@ export interface Offer {
 export const offers: Record<OfferId, Offer> = {
   'case-kit': {
     id: 'case-kit', line: 'S', name: 'The Promotion Case Kit', priceCents: 3900, format: 'Workbook and templates',
-    summary: 'Turn a year of work into two pages your manager can take upstairs.',
+    summary: 'Turn a year of work into one page your manager can take upstairs.',
     notFor: 'If your company has no opening this year, start with the free map.',
     stops: ['here', 'goal', 'evidence', 'case', 'ask'],
   },

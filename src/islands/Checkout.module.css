@@ -1,0 +1,11 @@
+.layout { display: grid; gap: 3.5rem; }
+.layout h2, .layout + h2 { font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.75rem); }
+.layout h2:focus { outline: none; }
+.items li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 1rem; padding: 1rem 0 0.5rem; border-top: 2px solid var(--ink); }
+.items a { font-size: 1.25rem; font-weight: 750; line-height: 1.2; }
+.items button, .link { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; }
+.price { font: 700 1.25rem/1.2 var(--mono); }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: 1.1rem 0; border-top: 6px solid var(--blue); font-size: 1.25rem; font-weight: 750; }
+.hint { padding: 0.9rem 1rem; background: var(--panel); }
+.lead { max-width: 34rem; font-size: 1.1875rem; overflow-wrap: anywhere; }
+@media (min-width: 64rem) { .layout { grid-template-columns: 1fr 1fr; gap: 7rem; } }

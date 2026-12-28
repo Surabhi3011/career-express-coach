@@ -1,0 +1,61 @@
+---
+import AddToCart from '../../islands/AddToCart';
+import Base from '../../layouts/Base.astro';
+import Sheet from '../../sections/Sheet.astro';
+import { offers, type OfferId } from '../../data/offers';
+import { contents, shop } from '../../data/pages';
+import { previews } from '../../data/sheets';
+import { sellable } from '../../lib/cart';
+import { formatMoney } from '../../lib/money';
+import { withBase } from '../../lib/withBase';
+
+export const getStaticPaths = () => sellable.map((id) => ({ params: { slug: id }, props: { id } }));
+
+interface Props {
+  id: OfferId;
+}
+const { id } = Astro.props;
+const offer = offers[id];
+const pages = previews[id] ?? [];
+---
+
+<Base title={offer.name}>
+  <div class="wrap page" data-line="S">
+    <div class="words">
+      <p><a href={withBase('/shop/')}>{shop.back}</a></p>
+      <h1>{offer.name}</h1>
+      <p class="lead">{offer.summary}</p>
+      <p class="meta"><span class="price">{formatMoney(offer.priceCents)}</span> {offer.format}</p>
+      <AddToCart client:load id={id} name={offer.name} />
+      <section>
+        <h2>{shop.whatYouGet}</h2>
+        <ul>{(contents[id] ?? []).map((item) => <li>{item}</li>)}</ul>
+      </section>
+      <section>
+        <h2>{shop.notFor}</h2>
+        <p>{offer.notFor}</p>
+      </section>
+    </div>
+    <section class="inside" aria-labelledby="inside">
+      <h2 id="inside">{pages.length > 1 ? shop.insideMany : shop.inside}</h2>
+      {pages.map((sheet) => <Sheet id={sheet} />)}
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { display: grid; gap: 4rem; padding-block: 1rem 6rem; }
+  .words { display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
+  .words > p > a { display: inline-block; padding-block: 0.6rem; }
+  h1 { font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.6rem); }
+  h2 { font-size: 1.5rem; }
+  .lead { max-width: 32rem; font-size: 1.3rem; line-height: 1.35; }
+  .price { margin-right: 0.6rem; font: 700 1.9rem/1 var(--mono); }
+  section { display: grid; gap: 0.9rem; margin-top: 1.5rem; }
+  li { padding: 0.75rem 0 0.75rem 1.1rem; border-left: 6px solid var(--blue); }
+  .inside { align-content: start; gap: 1.5rem; margin: 0; }
+  @media (min-width: 64rem) {
+    .page { grid-template-columns: 1fr 1fr; gap: 6rem; padding-block: 2rem 9rem; }
+    .words { position: sticky; top: 5rem; align-self: start; }
+  }
+</style>
