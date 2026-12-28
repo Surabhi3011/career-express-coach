@@ -1,0 +1,35 @@
+---
+import NetworkMap from '../islands/NetworkMap';
+import { hero } from '../data/home';
+import { tall, wide } from '../data/map';
+---
+
+<section class="stage hero">
+  <div class="words">
+    <h1>{hero.title}</h1>
+    <p>{hero.lead}</p>
+    <div class="actions">
+      <a class="button" href="#route">{hero.primary}</a>
+      <a class="button plain" href="#offers">{hero.secondary}</a>
+    </div>
+  </div>
+  <NetworkMap layout={tall} />
+  <NetworkMap layout={wide} />
+</section>
+
+<style>
+  .hero { padding-bottom: 2rem; }
+  .words { position: relative; z-index: 1; display: grid; align-content: start; gap: 1.5rem; padding: 1.75rem var(--gutter) 2.25rem; }
+  h1 { font-size: clamp(2.75rem, 1.7rem + 5vw, 4.2rem); }
+  p { max-width: 30rem; font-size: 1.1875rem; line-height: 1.45; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  @media (min-width: 64rem) {
+    .words { width: 51%; padding: 1.5rem 0 min(22.5vw, 20.5rem) var(--gutter); }
+    h1 { font-size: clamp(2.9rem, 4.55vw, 4.1rem); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero :global(.line) { stroke-dasharray: 1 1; animation: draw 1.3s var(--glide) both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  }
+</style>

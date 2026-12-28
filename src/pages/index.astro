@@ -1,0 +1,16 @@
+---
+import RouteFinder from '../islands/RouteFinder';
+import Base from '../layouts/Base.astro';
+import Hero from '../sections/Hero.astro';
+import Lines from '../sections/Lines.astro';
+---
+
+<Base>
+  <Hero />
+  <section id="route" aria-label="Route finder"><RouteFinder client:visible /></section>
+  <Lines />
+</Base>
+
+<style>
+  #route { border-top: 2px solid var(--ink); }
+</style>
