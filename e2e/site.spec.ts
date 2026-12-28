@@ -8,15 +8,14 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-/** Visits each island that waits to be seen, until it is awake. */
+/** Keeps scrolling to the next sleeping island until every one is awake. */
 async function wake(page: Page) {
-  const asleep = page.locator('astro-island[ssr]');
-  while ((await asleep.count()) > 0) {
-    const left = await asleep.count();
+  await expect.poll(() => page.evaluate(() => {
+    const asleep = [...document.querySelectorAll('astro-island[ssr]')];
     // The island itself has no box, so scroll to what is inside it.
-    await asleep.first().locator('> *').filter({ visible: true }).first().scrollIntoViewIfNeeded();
-    await expect.poll(() => asleep.count()).toBeLessThan(left);
-  }
+    [...(asleep[0]?.children ?? [])].find((el) => el.getClientRects().length > 0)?.scrollIntoView({ block: 'center' });
+    return asleep.length;
+  }), { timeout: 15000 }).toBe(0);
   await page.evaluate(() => scrollTo(0, 0));
 }
 
