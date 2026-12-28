@@ -8,16 +8,16 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-/** Walks down the page so islands that wait to be seen are awake. */
+/** Visits each island that waits to be seen, until it is awake. */
 async function wake(page: Page) {
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 400) {
-      scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 30));
-    }
-    scrollTo(0, 0);
-  });
-  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  const asleep = page.locator('astro-island[ssr]');
+  while ((await asleep.count()) > 0) {
+    const left = await asleep.count();
+    // The island itself has no box, so scroll to what is inside it.
+    await asleep.first().locator('> *').filter({ visible: true }).first().scrollIntoViewIfNeeded();
+    await expect.poll(() => asleep.count()).toBeLessThan(left);
+  }
+  await page.evaluate(() => scrollTo(0, 0));
 }
 
 test('every page passes axe, is labelled, and never scrolls sideways', async ({ page }) => {
