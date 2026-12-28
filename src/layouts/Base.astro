@@ -1,0 +1,92 @@
+---
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource/overpass-mono/latin-700.css';
+import '../styles/global.css';
+import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import { finder } from '../data/home';
+import { site } from '../data/site';
+import { withBase } from '../lib/withBase';
+
+interface Props {
+  title?: string;
+}
+const { title } = Astro.props;
+const { ribbon } = site;
+const nav = [
+  { label: 'Self-paced', href: '/#line-s' },
+  { label: 'Group', href: '/#offer-manager-track' },
+  { label: 'Private', href: '/#offer-private-route' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#101319" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
+    <title>{title ? `${title} | ${site.name}` : `${site.name} (sample site)`}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <a class="ribbon" href={`mailto:${ribbon.email}`}>
+      <span>{ribbon.text}</span>
+      <span class="ask">{ribbon.ask}</span>
+    </a>
+    <header class="wrap">
+      <a class="name" href={withBase('/')}>{site.name}</a>
+      <nav aria-label="Main">
+        {nav.map(({ label, href }) => <a class="wide" href={withBase(href)}>{label}</a>)}
+        <a href={withBase('/#route')}>{finder.title}</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p class="foot-name">{site.name}</p>
+        <p>with {site.coach}<br />{site.email}</p>
+        <p class="fine">{site.smallPrint}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .ribbon {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    column-gap: 0.75rem;
+    min-height: var(--ribbon);
+    padding: 0.2rem 1rem;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .ask { text-decoration: underline; text-underline-offset: 0.2em; }
+  .ribbon:focus-visible { outline-color: var(--white); outline-offset: -5px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; }
+  .name { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
+  nav { display: flex; gap: 2rem; }
+  nav a, .name { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  nav a { font-weight: 600; }
+  nav .wide { display: none; }
+  @media (min-width: 48rem) { nav .wide { display: inline-flex; } }
+
+  footer { background: var(--ink); color: var(--white); }
+  footer .wrap { display: grid; gap: 1.5rem; padding-block: 4rem 5rem; }
+  .foot-name { font-size: clamp(2.2rem, 1.5rem + 3vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+  .fine { max-width: 38rem; font-size: 0.9375rem; }
+</style>

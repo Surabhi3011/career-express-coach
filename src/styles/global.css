@@ -1,0 +1,93 @@
+:root {
+  --white: #fff;
+  --ink: #101319;
+  --panel: #f1f3f6;
+  --grey: #5a616e;
+  --blue: #1747d1;
+  --red: #c8102e;
+  --green: #0a7a4b;
+  --amber: #ffb81c;
+
+  --font: 'Hanken Grotesk Variable', 'Hanken fallback', sans-serif;
+  --mono: 'Overpass Mono', monospace;
+  --gutter: clamp(1.25rem, 5.1vw, 4.6rem);
+  --ribbon: 2.75rem;
+  --glide: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@font-face { font-family: 'Hanken fallback'; src: local('Arial'); size-adjust: 99%; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: var(--ribbon); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.55 var(--font); }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 1.5rem + 3vw, 4rem); }
+h3 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); letter-spacing: -0.025em; }
+a { color: inherit; text-underline-offset: 0.2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.wrap { max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.5rem;
+  border: 2px solid var(--blue);
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.button:hover { border-color: var(--ink); background: var(--ink); }
+.button.plain { border-color: var(--ink); background: var(--white); color: var(--ink); }
+.button.plain:hover { background: var(--ink); color: var(--white); }
+
+/* A line's letter. Color never appears without it, or the line's name. */
+.letter {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--line, var(--ink));
+  color: var(--white);
+  font: 700 1.1rem/1 var(--mono);
+  letter-spacing: 0;
+}
+[data-line='S'] { --line: var(--blue); }
+[data-line='G'] { --line: var(--red); }
+[data-line='P'] { --line: var(--green); }
+
+.skip { position: absolute; z-index: 20; left: 1rem; top: -5rem; padding: 0.75rem 1.25rem; background: var(--amber); }
+.skip:focus { top: 3.5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Words sit in the empty corner of the wide map, or above the tall one. */
+.stage { display: grid; max-width: 90rem; margin-inline: auto; }
+.map { display: block; width: 100%; height: auto; }
+.map.wide { display: none; }
+@media (min-width: 64rem) {
+  .stage > * { grid-area: 1 / 1; }
+  .stage > .map { align-self: end; }
+  .map.wide { display: block; }
+  .map.tall { display: none; }
+}
+
+.map text { fill: var(--ink); font-family: var(--font); font-weight: 650; paint-order: stroke; stroke: var(--white); stroke-width: 5px; stroke-linejoin: round; }
+.map .letter-mark text { fill: var(--white); stroke: none; font-family: var(--mono); font-weight: 700; }
+.map a { cursor: pointer; }
+.map a text { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.map a:hover circle:not(.hit) { fill: var(--ink); }
+.map a:focus-visible { outline: none; }
+.map a:focus-visible .hit { stroke: var(--ink); stroke-width: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .button { transition: background-color 120ms, border-color 120ms, color 120ms; }
+}
