@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { notFound } from '../data/pages';
+import { withBase } from '../lib/withBase';
+
+const stops = [{ label: 'Home', href: '/' }, { label: 'Find my route', href: '/#route' }, { label: 'Shop', href: '/shop/' }];
+---
+
+<Base title={notFound.title}>
+  <div class="wrap">
+    <h1>{notFound.title}</h1>
+    <p>{notFound.text}</p>
+    <ul>{stops.map(({ label, href }) => <li><a href={withBase(href)}>{label}</a></li>)}</ul>
+  </div>
+</Base>
+
+<style>
+  .wrap { display: grid; gap: 1.5rem; padding-block: 3rem 8rem; }
+  h1 { font-size: clamp(2.8rem, 1.8rem + 5vw, 6rem); }
+  ul { margin-top: 1rem; }
+  li { position: relative; padding: 0 0 1.5rem 3rem; font-size: 1.35rem; font-weight: 700; }
+  li::before { content: ''; position: absolute; top: 1rem; bottom: -1rem; left: 0.6rem; width: 0.7rem; background: var(--ink); }
+  li:last-child::before { display: none; }
+  li::after { content: ''; position: absolute; top: 0.4rem; left: 0; width: 1.9rem; height: 1.9rem; border: 5px solid var(--ink); border-radius: 50%; background: var(--white); }
+  a { display: inline-block; padding-block: 0.6rem; }
+</style>
