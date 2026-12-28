@@ -1,0 +1,100 @@
+---
+import DemoForm from '../islands/DemoForm';
+import Base from '../layouts/Base.astro';
+import { offers } from '../data/offers';
+import { track as copy } from '../data/pages';
+import { formatMoney } from '../lib/money';
+
+const offer = offers['manager-track'];
+---
+
+<Base title={offer.name}>
+  <div data-line="G">
+    <section class="top">
+      <div class="wrap">
+        <header><span class="letter">G</span><p>Group</p></header>
+        <h1>{offer.name}</h1>
+        <p class="lead">{copy.lead}</p>
+        <p class="meta"><span class="price">{formatMoney(offer.priceCents)}</span> {offer.format}</p>
+        <p><a class="button plain" href="#apply">{copy.form.title}</a></p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="weeks">
+      <h2 id="weeks">{copy.weeksTitle}</h2>
+      <ol>
+        {copy.weeks.map(({ title, text }, i) => <li><span>Week {i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
+      </ol>
+    </section>
+
+    <div class="wrap pair">
+      <section><h2>{copy.forTitle}</h2><ul>{copy.forList.map((item) => <li>{item}.</li>)}</ul></section>
+      <section><h2>{copy.notTitle}</h2><ul>{copy.notList.map((item) => <li>{item}.</li>)}</ul></section>
+    </div>
+
+    <div class="last">
+      <div class="wrap">
+        <section aria-labelledby="faq">
+          <h2 id="faq">{copy.faqTitle}</h2>
+          {copy.faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+        </section>
+        <section id="apply" aria-labelledby="apply-title">
+          <h2 id="apply-title">{copy.form.title}</h2>
+          <p>{copy.form.text}</p>
+          <DemoForm
+            client:visible
+            fields={copy.form.fields}
+            submit={copy.form.submit}
+            doneTitle={copy.form.doneTitle}
+            done={copy.form.done}
+          />
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .top { background: var(--red); color: var(--white); }
+  .top .wrap { display: grid; gap: 1.5rem; padding-block: 2.5rem 4rem; }
+  header { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; }
+  .letter { background: var(--white); color: var(--red); }
+  h1 { font-size: clamp(3.2rem, 2rem + 6.5vw, 8rem); }
+  h2 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.9rem); }
+  .lead { max-width: 36rem; font-size: 1.3rem; line-height: 1.35; }
+  .price { margin-right: 0.6rem; font: 700 1.9rem/1 var(--mono); }
+  .top :global(:focus-visible) { outline-color: var(--white); }
+
+  section.wrap { padding-block: 5rem; }
+  /* Eight stops on one red line: down the page on a phone, along it on a desktop. */
+  ol { margin-top: 2.5rem; }
+  ol li { position: relative; display: grid; gap: 0.25rem; padding: 0 0 2.25rem 3.25rem; }
+  ol li::before { content: ''; position: absolute; top: 0.9rem; bottom: -0.9rem; left: 0.72rem; width: 0.75rem; background: var(--red); }
+  ol li:last-child::before { display: none; }
+  ol li::after { content: ''; position: absolute; top: 0; left: 0; width: 2.2rem; height: 2.2rem; border: 6px solid var(--ink); border-radius: 50%; background: var(--white); }
+  ol span { font: 700 1rem/1.4 var(--mono); }
+  ol h3 { font-size: 1.35rem; line-height: 1.1; }
+
+  .pair { display: grid; gap: 3rem; padding-bottom: 5rem; }
+  .pair ul { margin-top: 1.25rem; }
+  .pair li { padding: 0.9rem 0; border-top: 2px solid var(--ink); }
+
+  .last { background: var(--panel); }
+  .last .wrap { display: grid; gap: 4rem; padding-block: 5rem 6rem; }
+  .last section { display: grid; gap: 1.25rem; align-content: start; }
+  #apply { scroll-margin-top: 2rem; }
+  details { border-top: 2px solid var(--ink); }
+  details p { padding-bottom: 1.25rem; max-width: 36rem; }
+  summary { padding: 0.9rem 0; font-size: 1.1875rem; font-weight: 700; cursor: pointer; }
+
+  @media (min-width: 64rem) {
+    .top .wrap { padding-block: 4rem 6rem; }
+    section.wrap { padding-block: 8rem; }
+    ol { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 4rem; margin-top: 4rem; }
+    ol li { align-content: start; padding: 3.5rem 2rem 0 0; }
+    ol li::before { top: 0.72rem; bottom: auto; left: 0; width: 100%; height: 0.75rem; }
+    ol li:last-child::before { display: none; }
+    .pair { grid-template-columns: 1fr 1fr; gap: 6rem; padding-bottom: 8rem; }
+    .last .wrap { grid-template-columns: 1fr 1fr; gap: 6rem; padding-block: 8rem; }
+  }
+</style>

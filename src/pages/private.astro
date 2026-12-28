@@ -1,0 +1,67 @@
+---
+import DemoForm from '../islands/DemoForm';
+import Base from '../layouts/Base.astro';
+import { offers } from '../data/offers';
+import { privateRoute as copy } from '../data/pages';
+import { formatMoney } from '../lib/money';
+
+const offer = offers['private-route'];
+---
+
+<Base title={offer.name}>
+  <div class="wrap page" data-line="P">
+    <div class="top">
+      <header><span class="letter">P</span><p>Private</p></header>
+      <h1>{offer.name}</h1>
+      <p class="lead">{copy.lead}</p>
+      <p class="meta"><span class="price">{formatMoney(offer.priceCents)}</span> {offer.format}</p>
+      <p><a class="button" href="#call">{copy.form.title}</a></p>
+    </div>
+
+    <section aria-labelledby="steps">
+      <h2 id="steps">{copy.stepsTitle}</h2>
+      <ol>{copy.steps.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+    </section>
+
+    <div class="pair">
+      <section><h2>{copy.getTitle}</h2><ul>{copy.get.map((item) => <li>{item}</li>)}</ul></section>
+      <section><h2>{copy.notTitle}</h2><p>{offer.notFor}</p></section>
+    </div>
+
+    <section id="call" class="call" aria-labelledby="call-title">
+      <div><h2 id="call-title">{copy.form.title}</h2><p>{copy.form.text}</p></div>
+      <DemoForm
+        client:visible
+        fields={copy.form.fields}
+        submit={copy.form.submit}
+        doneTitle={copy.form.doneTitle}
+        done={copy.form.done}
+      />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { display: grid; gap: 5rem; padding-block: 2.5rem 6rem; }
+  .page > * { min-width: 0; }
+  .top { display: grid; gap: 1.5rem; padding-left: 1.5rem; border-left: 12px solid var(--green); }
+  header { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; }
+  h1 { font-size: clamp(3.2rem, 2rem + 6.5vw, 8rem); }
+  h2 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.9rem); }
+  .lead { max-width: 36rem; font-size: 1.3rem; line-height: 1.35; }
+  .price { margin-right: 0.6rem; font: 700 1.9rem/1 var(--mono); }
+  ol { margin-top: 2rem; }
+  ol li { display: grid; gap: 0.25rem; padding: 1.25rem 0; border-top: 2px solid var(--ink); }
+  ol h3 { font-size: 1.35rem; }
+  .pair { display: grid; gap: 3rem; }
+  .pair section { display: grid; gap: 1rem; align-content: start; }
+  .pair li { padding: 0.6rem 0 0.6rem 1.1rem; border-left: 6px solid var(--green); }
+  .call { display: grid; gap: 2rem; padding: 2rem 1.25rem; background: var(--panel); }
+  .call > div { display: grid; gap: 1rem; align-content: start; }
+  @media (min-width: 64rem) {
+    .page { gap: 9rem; padding-block: 4rem 9rem; }
+    ol li { grid-template-columns: 1fr 2fr; font-size: 1.1875rem; }
+    .pair { grid-template-columns: 1fr 1fr; gap: 6rem; }
+    .call { grid-template-columns: 4fr 7fr; gap: 4rem; padding: 4rem; }
+  }
+</style>
