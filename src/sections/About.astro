@@ -1,0 +1,47 @@
+---
+import { about, proof } from '../data/home';
+import { site } from '../data/site';
+---
+
+<section class="about wrap" aria-labelledby="about-title">
+  <svg viewBox="0 0 400 480" role="img" aria-label="An abstract portrait: a figure drawn from flat shapes, with three colored lines meeting at the collar">
+    <rect width="400" height="480" fill="#D9DDE4" />
+    <path d="M112 300V188a88 88 0 0 1 176 0v112z" fill="var(--ink)" />
+    <path d="M172 280h56v80h-56z" fill="var(--panel)" />
+    <path d="M144 178h112v66a56 56 0 0 1-112 0z" fill="var(--white)" />
+    <path d="M144 200v-22a56 56 0 0 1 56-56h56c0 44-40 70-112 78z" fill="var(--ink)" />
+    <path d="M40 480v-44a96 96 0 0 1 96-96h36l28 40 28-40h36a96 96 0 0 1 96 96v44z" fill="var(--ink)" />
+    <g fill="none" stroke-width="12">
+      <path d="M0 440h110l44-44" stroke="var(--blue)" /><path d="M400 440H290l-44-44" stroke="var(--red)" /><path d="M200 480v-60" stroke="var(--green)" />
+    </g>
+    <circle cx="200" cy="404" r="13" fill="var(--white)" stroke="var(--ink)" stroke-width="5" />
+  </svg>
+  <div>
+    <h2 id="about-title">{about.before}<span data-coach>{site.coach}</span>{about.after}</h2>
+    {about.text.map((text) => <p>{text}</p>)}
+  </div>
+</section>
+
+<section class="proof wrap" aria-labelledby="proof-title">
+  <h2 id="proof-title">{proof.title}</h2>
+  <div>
+    <p>{proof.text}</p>
+    <ul>{proof.slots.map((slot) => <li>{slot}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  section { display: grid; gap: 2.5rem; padding-block: 5rem; }
+  svg { display: block; width: min(100%, 26rem); height: auto; }
+  .about > div { display: grid; gap: 1.25rem; align-content: end; max-width: 38rem; font-size: 1.1875rem; }
+  .proof { padding-top: 0; }
+  .proof h2 { font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.9rem); }
+  .proof > div { display: grid; gap: 1.5rem; }
+  li { padding: 1.1rem; border: 2px dashed var(--grey); color: var(--grey); }
+  li + li { border-top: 0; }
+  @media (min-width: 64rem) {
+    section { padding-block: 9rem; gap: 6rem; }
+    .about { grid-template-columns: 4fr 7fr; }
+    .proof { grid-template-columns: 5fr 6fr; padding-top: 0; }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import Sheet from './Sheet.astro';
+import { lookInside as copy } from '../data/home';
+import { previews } from '../data/sheets';
+import { withBase } from '../lib/withBase';
+---
+
+<section aria-labelledby="inside-title" data-pages>
+  <div class="wrap top">
+    <div>
+      <h2 id="inside-title">{copy.title}</h2>
+      <p>{copy.text}</p>
+      <p><a href={withBase('/samples/promotion-case-kit-preview.pdf')}>{copy.file}</a></p>
+    </div>
+    <div class="turn" hidden>
+      <button type="button" class="button plain" data-turn="-1" aria-label={copy.previous}>&larr;</button>
+      <button type="button" class="button plain" data-turn="1" aria-label={copy.next}>&rarr;</button>
+    </div>
+  </div>
+  <div class="strip" role="region" aria-labelledby="inside-title" tabindex="0">
+    {(previews['case-kit'] ?? []).map((id) => <div class="leaf"><Sheet id={id} /></div>)}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pages]').forEach((root) => {
+    const strip = root.querySelector<HTMLElement>('.strip');
+    const turn = root.querySelector<HTMLElement>('.turn');
+    const leaf = root.querySelector<HTMLElement>('.leaf');
+    if (!strip || !turn || !leaf) return;
+    turn.hidden = false;
+    turn.addEventListener('click', (event) => {
+      const way = event.target instanceof HTMLElement ? Number(event.target.dataset['turn'] ?? 0) : 0;
+      strip.scrollBy({ left: way * leaf.offsetWidth });
+    });
+  });
+</script>
+
+<style>
+  section { padding-block: 5rem; background: var(--panel); overflow: hidden; }
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; }
+  .top > div:first-child { display: grid; gap: 1rem; max-width: 38rem; }
+  .top a { display: inline-block; padding-block: 0.6rem; font-weight: 650; }
+  .turn { display: flex; gap: 0.5rem; }
+  .turn[hidden] { display: none; }
+  .turn .button { min-width: 3.5rem; font-size: 1.4rem; }
+  .strip { display: flex; gap: 1.5rem; margin-top: 2.5rem; padding: 0.5rem max(var(--gutter), calc((100vw - 90rem) / 2 + var(--gutter))); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); }
+  .leaf { flex: none; width: min(84vw, 34rem); scroll-snap-align: start; }
+  @media (min-width: 64rem) { section { padding-block: 8rem; } }
+  @media (prefers-reduced-motion: no-preference) { .strip { scroll-behavior: smooth; } }
+</style>

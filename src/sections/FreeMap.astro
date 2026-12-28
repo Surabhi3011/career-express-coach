@@ -1,0 +1,31 @@
+---
+import DemoForm from '../islands/DemoForm';
+import Sheet from './Sheet.astro';
+import { freeMap } from '../data/home';
+
+const { form } = freeMap;
+---
+
+<section id="free-map" aria-labelledby="free-title">
+  <div class="wrap">
+    <div class="words">
+      <h2 id="free-title">{freeMap.title}</h2>
+      <p>{freeMap.text}</p>
+      <DemoForm client:visible fields={form.fields} submit={form.submit} doneTitle={form.doneTitle} done={form.done} link={form.link} />
+    </div>
+    <div class="paper"><Sheet id="map1" line={null} /></div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--panel); overflow: hidden; }
+  .wrap { display: grid; gap: 3rem; padding-block: 5rem 0; }
+  .words { display: grid; gap: 1.5rem; align-content: start; max-width: 34rem; }
+  .words > p { font-size: 1.1875rem; }
+  .paper { height: 22rem; }
+  @media (min-width: 64rem) {
+    .wrap { grid-template-columns: 1fr 1fr; gap: 6rem; padding-top: 8rem; }
+    .words { padding-bottom: 8rem; }
+    .paper { height: 34rem; }
+  }
+</style>

@@ -1,0 +1,15 @@
+{/* Follows reading progress down the left edge. Decoration only, and only where there is room. */}
+<div class="track" aria-hidden="true"><i></i></div>
+
+<style>
+  .track { display: none; }
+  @supports (animation-timeline: scroll()) {
+    @media (min-width: 80rem) {
+      .track { position: fixed; z-index: 4; display: block; top: var(--ribbon); bottom: 0; left: 0.4rem; width: 3px; mix-blend-mode: difference; background: #8d8d8d; }
+      i { position: absolute; top: 0; left: 50%; width: 0.75rem; height: 2.5rem; margin-left: -0.375rem; border-radius: 0.375rem; background: #fff; animation: ride linear both; animation-timeline: scroll(root); }
+      @keyframes ride { to { transform: translateY(calc(100vh - var(--ribbon) - 2.5rem)); } }
+    }
+    /* Jumps from stop to stop instead of gliding. */
+    @media (min-width: 80rem) and (prefers-reduced-motion: reduce) { i { animation-timing-function: steps(6, jump-none); } }
+  }
+</style>

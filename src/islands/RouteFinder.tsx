@@ -9,7 +9,7 @@ import { fitCamera, type Camera, type Pad, type View } from '../lib/camera';
 import { formatMoney } from '../lib/money';
 import { scoreQuiz, type Answers, type RouteResult } from '../lib/quiz';
 import { buildRoute } from '../lib/route';
-import { withBase } from '../lib/withBase';
+import { offerLink } from '../lib/offerLink';
 import { Network, Station } from './NetworkMap';
 import styles from './RouteFinder.module.css';
 
@@ -80,7 +80,7 @@ function Ride({ layout, result, whole }: RideProps) {
             ))}
             <g data-train opacity="0">
               <rect x="-21" y="-9" width="42" height="18" rx="9" fill="var(--ink)" />
-              <rect x="6" y="-4" width="9" height="8" rx="2" fill="var(--amber)" />
+              <rect x="6" y="-4" width="9" height="8" rx="2" fill="var(--white)" />
             </g>
           </g>
         )}
@@ -220,11 +220,11 @@ export default function RouteFinder() {
                 </ul>
                 <p className={styles.stops}>Stops: {result.stations.slice(1).map((id) => stations[id].label).join(', ')}.</p>
                 <div className={styles.actions}>
-                  <a className="button" href={withBase(`/#offer-${offer.id}`)}>{finder.open}</a>
+                  <a className="button" href={offerLink(offer.id)}>{finder.open}</a>
                   <button type="button" className="button plain" onClick={() => see(!whole)}>{whole ? finder.route : finder.network}</button>
                 </div>
                 {alternative && (
-                  <p>{finder.cheaper} <a href={withBase(`/#offer-${alternative.id}`)}>{alternative.name}</a>, {formatMoney(alternative.priceCents).toLowerCase()}.</p>
+                  <p>{finder.cheaper} <a href={offerLink(alternative.id)}>{alternative.name}</a>, {formatMoney(alternative.priceCents).toLowerCase()}.</p>
                 )}
                 <button type="button" className={styles.link} onClick={restart}>{finder.restart}</button>
               </div>

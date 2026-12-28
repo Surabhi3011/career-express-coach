@@ -1,7 +1,7 @@
 import { lines, stations, type Layout, type Side, type StationId } from '../data/map';
 import { linePath } from '../lib/linePath';
 import { BEND } from '../lib/route';
-import { withBase } from '../lib/withBase';
+import { offerLink } from '../lib/offerLink';
 
 const LEADING = 1.12;
 
@@ -89,7 +89,7 @@ export function Network({ layout, links = true }: { layout: Layout; links?: bool
         if (!offer || !links) return mark;
         const { x, y } = layout.places[id];
         return (
-          <a key={id} href={withBase(`/#offer-${offer}`)}>
+          <a key={id} href={offerLink(offer)}>
             <circle className="hit" cx={x} cy={y} r="24" fill="transparent" />
             {mark}
           </a>

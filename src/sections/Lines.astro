@@ -2,10 +2,10 @@
 import { linesSection as copy } from '../data/home';
 import { offers, singles } from '../data/offers';
 import { formatMoney } from '../lib/money';
+import { offerLink } from '../lib/offerLink';
 
 const track = offers['manager-track'];
 const route = offers['private-route'];
-const free = offers['career-map'];
 ---
 
 <section id="offers" aria-labelledby="offers-title">
@@ -18,7 +18,7 @@ const free = offers['career-map'];
       <ul>
         {[...singles, 'bundle' as const].map((id) => (
           <li id={`offer-${id}`}>
-            <h4>{offers[id].name}</h4>
+            <h4><a href={offerLink(id)}>{offers[id].name}</a></h4>
             <p>{offers[id].summary}</p>
             <p class="format">{offers[id].format}</p>
             <p class="price">{formatMoney(offers[id].priceCents)}</p>
@@ -36,13 +36,14 @@ const free = offers['career-map'];
       <p class="price">{formatMoney(track.priceCents)}</p>
       <p>{track.format}</p>
       <p class="not"><strong>{copy.notFor}.</strong> {track.notFor}</p>
+      <p><a class="button plain" href={offerLink('manager-track')}>{copy.open.G}</a></p>
     </div>
   </article>
 
   <article id="offer-private-route" class="band private" data-line="P">
     <div class="wrap">
       <header><span class="letter">P</span><p>Private</p></header>
-      <div class="main"><h3>{route.name}</h3><p class="lead">{route.summary}</p></div>
+      <div class="main"><h3>{route.name}</h3><p class="lead">{copy.P.text}</p><p><a class="button" href={offerLink('private-route')}>{copy.open.P}</a></p></div>
       <dl>
         <div><dt>Price</dt><dd>{formatMoney(route.priceCents)}</dd></div>
         <div><dt>Length</dt><dd>{route.format}</dd></div>
@@ -51,12 +52,6 @@ const free = offers['career-map'];
     </div>
   </article>
 
-  <article id="offer-career-map" class="band free">
-    <div class="wrap">
-      <h3>{copy.free.heading}</h3>
-      <p class="lead">{free.name} is free. {free.summary}</p>
-    </div>
-  </article>
 </section>
 
 <style>
@@ -89,8 +84,6 @@ const free = offers['career-map'];
   dl { display: grid; gap: 1rem; }
   dt { color: var(--grey); }
   dd { font-weight: 650; }
-  .free { background: var(--panel); }
-  .free h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem); }
 
   @media (min-width: 64rem) {
     section { padding-top: 8rem; }

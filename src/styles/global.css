@@ -64,7 +64,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-line='G'] { --line: var(--red); }
 [data-line='P'] { --line: var(--green); }
 
-.skip { position: absolute; z-index: 20; left: 1rem; top: -5rem; padding: 0.75rem 1.25rem; background: var(--amber); }
+.skip { position: absolute; z-index: 20; left: 1rem; top: -5rem; padding: 0.75rem 1.25rem; background: var(--ink); color: var(--white); }
 .skip:focus { top: 3.5rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
