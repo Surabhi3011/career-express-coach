@@ -2,8 +2,13 @@ import { describe, expect, test } from 'vitest';
 import { lines, stations, tall, wide, type StationId } from '../src/data/map';
 import { offers, singles, type OfferId } from '../src/data/offers';
 import { questions } from '../src/data/quiz';
+import * as home from '../src/data/home';
+import * as pages from '../src/data/pages';
+import { sheets } from '../src/data/sheets';
 import * as site from '../src/data/site';
-import { bundleHint, cartTotal } from '../src/lib/cart';
+import { isEmail, nextWeekdays } from '../src/lib/form';
+import { parsePitchName, pitchQuery } from '../src/lib/pitch';
+import { alreadyInBundle, bundleHint, cartTotal, parseCart } from '../src/lib/cart';
 import { corners, linePath, stopFractions } from '../src/lib/linePath';
 import { formatMoney } from '../src/lib/money';
 import { scoreQuiz, type Answers } from '../src/lib/quiz';
@@ -147,5 +152,38 @@ describe('cart', () => {
 
 test('no banned phrase or promise appears in the data', () => {
   const banned = /unlock your|level up|transform your|10x|guarantee|\bdream job|limited time|only \d+ (left|spots)|last chance/gi;
-  expect(JSON.stringify([offers, stations, questions, site]).match(banned)).toBeNull();
+  expect(JSON.stringify([offers, stations, questions, home, pages, sheets, site]).match(banned)).toBeNull();
+});
+
+describe('saved cart', () => {
+  test('drops anything unknown, repeated, damaged or not sold in the shop', () => {
+    expect(parseCart(null)).toEqual([]);
+    expect(parseCart('not json')).toEqual([]);
+    expect(parseCart('{"a":1}')).toEqual([]);
+    expect(parseCart('["first-90","case-kit","case-kit","manager-track","nope",7]')).toEqual(['case-kit', 'first-90']);
+  });
+
+  test('spots products the bundle already covers', () => {
+    expect(alreadyInBundle(['case-kit'])).toEqual([]);
+    expect(alreadyInBundle(['case-kit', 'bundle'])).toEqual(['case-kit']);
+  });
+});
+
+test('email check catches slips', () => {
+  for (const good of ['a@b.co', ' name.last+tag@mail.example.com ']) expect(isEmail(good), good).toBe(true);
+  for (const bad of ['', 'name', 'name@', '@b.co', 'a@b', 'a b@c.co', 'a@b.', 'a@@b.co']) expect(isEmail(bad), bad).toBe(false);
+});
+
+test('call days are ten weekdays, starting after today', () => {
+  const days = nextWeekdays(new Date(2027, 0, 1, 23, 59)); // a Friday, late
+  expect(days).toHaveLength(10);
+  expect(days[0]).toBe('Monday, January 4');
+  expect(days.at(-1)).toBe('Friday, January 15');
+  expect(days.join()).not.toMatch(/Saturday|Sunday/);
+});
+
+test('pitch names: real ones pass, anything else falls back', () => {
+  expect(parsePitchName(pitchQuery("Dr. O'Neil & Co"))).toBe("Dr. O'Neil & Co");
+  expect(pitchQuery(null)).toBe('');
+  for (const bad of ['', '?for=', '?for=<script>', `?for=${'a'.repeat(41)}`]) expect(parsePitchName(bad), bad).toBeNull();
 });

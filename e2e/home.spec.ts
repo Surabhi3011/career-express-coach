@@ -49,8 +49,8 @@ test.describe('with motion turned off', () => {
     await press('See the whole network');
     await expect(finder.getByRole('button', { name: 'Back to my route' })).toBeFocused();
     await finder.getByRole('link', { name: 'See this offer' }).press('Enter');
-    await expect(page).toHaveURL(/#offer-case-kit$/);
-    await expect(page.locator('#offer-case-kit')).toBeInViewport();
+    await expect(page).toHaveURL(/\/shop\/case-kit\/$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'The Promotion Case Kit' })).toBeVisible();
   });
 
   test('nothing is saved, and starting again clears the answers', async ({ page }) => {
@@ -75,7 +75,7 @@ test.describe('with motion turned off', () => {
   test('every link on the page goes somewhere', async ({ page }) => {
     await page.goto('./');
     const missing = await page.evaluate(() =>
-      [...document.querySelectorAll('a[href*="#"]')].map((a) => a.getAttribute('href')?.split('#')[1] ?? '').filter((id) => !document.getElementById(id)));
+      [...document.querySelectorAll('a[href*="#"]')].map((a) => a.getAttribute('href')?.split('#')[1] ?? '').filter((id) => id && !document.getElementById(id)));
     expect(missing).toEqual([]);
   });
 
