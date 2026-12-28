@@ -12,7 +12,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "pdfs": "node scripts/pdfs.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

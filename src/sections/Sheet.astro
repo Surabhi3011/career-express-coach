@@ -1,0 +1,68 @@
+---
+import { sheetNote, sheets, type Sheet, type SheetId } from '../data/sheets';
+
+interface Props {
+  id: SheetId;
+  line?: 'S' | null;
+}
+const { id, line = 'S' } = Astro.props;
+const sheet: Sheet = sheets[id];
+---
+
+<article class="sheet" data-sheet={id} data-line={line} aria-label={`Sample page: ${sheet.title}`}>
+  <div class="page">
+    <p class="doc">{sheet.document}</p>
+    <p class="title">{sheet.title}</p>
+    {sheet.blocks.map((b) => (
+      <>
+        {b.kind === 'text' && <p>{b.text}</p>}
+        {b.kind === 'checks' && <ul class="checks">{b.items.map((i) => <li>{i}</li>)}</ul>}
+        {b.kind === 'table' && (
+          <table>
+            <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+            <tbody>
+              {b.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
+              {Array.from({ length: b.blank }, () => <tr aria-hidden="true">{b.head.map(() => <td>&nbsp;</td>)}</tr>)}
+            </tbody>
+          </table>
+        )}
+        {b.kind === 'fill' && <div class="fill"><p>{b.prompt}</p>{Array.from({ length: b.lines }, () => <i />)}</div>}
+        {b.kind === 'say' && <div class="say"><p>{b.label}</p><p>{b.text}</p></div>}
+        {b.kind === 'stops' && (
+          <ol class="stops">
+            {b.items.map((s) => <li><p>{s.name}</p><p>{s.here}</p><p><b>Not yet?</b> {s.next}</p></li>)}
+          </ol>
+        )}
+      </>
+    ))}
+    <p class="note">{sheetNote}</p>
+  </div>
+</article>
+
+<style>
+  /* A US Letter page. Type is sized from the sheet's own width, so it prints and previews the same. */
+  .sheet { container-type: inline-size; aspect-ratio: 8.5 / 11; background: var(--white); outline: 2px solid var(--ink); }
+  .page { display: flex; flex-direction: column; gap: 1.25em; height: 100%; padding: 4em 3.8em 2.6em; font-size: 2.05cqw; line-height: 1.45; }
+  p, ul, table { max-width: none; }
+  .doc { padding-bottom: 0.7em; border-bottom: 0.45em solid var(--line, var(--ink)); font-weight: 650; }
+  .title { font-size: 2.7em; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+  .checks { display: grid; gap: 0.7em; }
+  .checks li { display: grid; grid-template-columns: 1.25em 1fr; gap: 0.8em; }
+  .checks li::before { content: ''; width: 1.25em; height: 1.25em; border: 0.13em solid var(--ink); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; }
+  th, td { width: 33%; padding: 0.7em 0.7em 0.7em 0; border-bottom: 0.1em solid var(--ink); vertical-align: top; }
+  .fill { display: grid; font-weight: 650; }
+  .fill i { height: 2.3em; border-bottom: 0.1em solid var(--grey); }
+  .say { display: grid; gap: 0.25em; padding-left: 1em; border-left: 0.4em solid var(--line, var(--ink)); }
+  .say p:first-child { font-weight: 700; }
+  .say p:last-child { font-size: 1.25em; line-height: 1.3; }
+  .stops { display: grid; }
+  .stops li { position: relative; display: grid; gap: 0.1em; padding: 0 0 1.35em 2.6em; }
+  .stops li::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0.55em; width: 0.6em; background: var(--ink); }
+  .stops li:first-child::before { top: 0.5em; }
+  .stops li:last-child::before { display: none; }
+  .stops li::after { content: ''; position: absolute; top: 0; left: 0; width: 1.7em; height: 1.7em; border: 0.3em solid var(--ink); border-radius: 50%; background: var(--white); }
+  .stops li p:first-child { font-size: 1.3em; font-weight: 750; line-height: 1.3; }
+  .note { margin-top: auto; color: var(--grey); font-size: 0.85em; }
+</style>
