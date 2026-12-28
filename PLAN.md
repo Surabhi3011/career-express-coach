@@ -30,20 +30,20 @@ Work top to bottom. Tick a box only when its "done when" is true. Rules are in `
 
 ## Phase 3: Complete the site
 
-- [ ] **P3.1 Rest of the home page:** three lines, look inside, about, proof placeholder, free map, reading-progress train.
-- [ ] **P3.2 Sample PDFs.** Design a one-page Career Map and a four-page kit preview, the same four pages the home page shows, that are useful in their own right.
-- [ ] **P3.3 Shop and product pages.**
-- [ ] **P3.4 Cart and demo checkout.** No card fields.
-- [ ] **P3.5 Manager Track and Private pages** with demo application and call booking.
-- [ ] **P3.6 Pitch mode** (`?for=`) and the 404 page.
+- [x] **P3.1 Rest of the home page:** three lines, look inside, about, proof placeholder, free map, reading-progress train.
+- [x] **P3.2 Sample PDFs.** Design a one-page Career Map and a four-page kit preview, the same four pages the home page shows, that are useful in their own right.
+- [x] **P3.3 Shop and product pages.**
+- [x] **P3.4 Cart and demo checkout.** No card fields.
+- [x] **P3.5 Manager Track and Private pages** with demo application and call booking.
+- [x] **P3.6 Pitch mode** (`?for=`) and the 404 page.
   - *Done when:* `?for=<script>` shows plain text or falls back, and a real name survives moving between pages.
 
 ## Phase 4: Finish
 
-- [ ] **P4.1 Motion pass.** Remove anything that delays reading or buying. Check reduced motion.
-- [ ] **P4.2 Copy pass.** Cut every line another coach could also say. Limit the transit wordplay.
-- [ ] **P4.3 Test.** Every quiz path, cart after refresh, empty checkout, invalid email, long pitch names, 360 px, keyboard only, axe, Lighthouse targets.
-- [ ] **P4.4 Launch.** README, screenshots, a social preview image, and a live check in a private window.
+- [x] **P4.1 Motion pass.** Remove anything that delays reading or buying. Check reduced motion.
+- [x] **P4.2 Copy pass.** Cut every line another coach could also say. Limit the transit wordplay.
+- [x] **P4.3 Test.** Every quiz path, cart after refresh, empty checkout, invalid email, long pitch names, 360 px, keyboard only, axe, Lighthouse targets.
+- [x] **P4.4 Launch.** README, screenshots, a social preview image, and a live check in a private window.
 
 ## If time is short, cut in this order
 
