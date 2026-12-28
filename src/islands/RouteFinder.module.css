@@ -1,0 +1,53 @@
+.words { position: relative; z-index: 1; display: grid; align-content: start; gap: 1.25rem; padding: 3.5rem var(--gutter) 4rem; }
+.words h2:focus, .words h3:focus { outline: none; }
+
+/* On a phone the map only appears once there is a route to ride. */
+.ride:global(.tall)[data-has-route='false'] { display: none; }
+.ride { overflow: hidden; }
+.network { transition: opacity 300ms; }
+.network[data-dim='true'] { opacity: 0.2; }
+/* The phone map is small, so only the stops on the route keep their names. */
+.ride:global(.tall) .network[data-dim='true'] [data-label] { display: none; }
+
+.progress { display: flex; width: min(100%, 20rem); margin-block: 0.25rem; }
+.progress li { position: relative; flex: 1; height: 1.5rem; }
+.progress li:last-child { flex: none; width: 1.5rem; }
+.progress li::before { content: ''; position: absolute; top: calc(50% - 3px); left: 0; right: 0; height: 6px; background: var(--ink); opacity: 0.18; }
+.progress li[data-state='done']::before { opacity: 1; }
+.progress li:last-child::before { display: none; }
+.progress li::after { content: ''; position: absolute; top: 0; left: 0; width: 1.5rem; height: 1.5rem; border: 4px solid var(--ink); border-radius: 50%; background: var(--white); }
+.progress li[data-state='done']::after { background: var(--ink); }
+.progress li[data-state='now']::after { background: var(--amber); }
+
+.choices { display: grid; gap: 0.6rem; max-width: 40rem; }
+.choices button {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: left;
+}
+.choices button:hover, .choices button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; color: var(--grey); font-size: 0.9375rem; }
+.link { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; }
+.offer { display: grid; justify-items: start; gap: 0.85rem; max-width: 40rem; }
+.name { display: flex; align-items: center; gap: 0.75rem; }
+.meta strong { margin-right: 0.5rem; font: 700 1.25rem/1 var(--mono); }
+.reasons { display: grid; gap: 0.5rem; }
+.reasons li { padding-left: 1rem; border-left: 5px solid var(--line, var(--ink)); line-height: 1.4; }
+.stops { color: var(--grey); font-size: 0.9375rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+@media (max-width: 63.99rem) { .words:has([data-offer]) { padding-top: 1.5rem; } }
+@media (min-width: 30rem) { .choices { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 64rem) {
+  /* The bottom padding keeps the words clear of the lines, however long they run. */
+  .words { width: 50%; padding: 3.5rem 0 min(22.5vw, 20.5rem) var(--gutter); }
+}
+@media (prefers-reduced-motion: reduce) { .network { transition: none; } }
